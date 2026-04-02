@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初三科学：浮力全解析专题系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap');
+        body { font-family: 'Noto Sans SC', sans-serif; scroll-behavior: smooth; }
+        .formula-card { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left: 5px solid #0284c7; }
+        .pitfall-card { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-left: 5px solid #e11d48; }
+        .logic-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-left: 5px solid #16a34a; }
+        .step-number { @apply w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg shadow-md; }
+        .nav-link.active { color: #0284c7; border-bottom: 2px solid #0284c7; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-600 flex items-center">
+                <span class="mr-2">🌊</span> 浙江科学：浮力实战专题系统
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-bold">
+                <a href="#logic" class="hover:text-blue-500">底层逻辑</a>
+                <a href="#formula" class="hover:text-blue-500">公式推导</a>
+                <a href="#scenarios" class="hover:text-blue-500">实战拆解</a>
+                <a href="#tips" class="hover:text-blue-500">避坑终点</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Intro -->
+        <section class="mb-16 text-center">
+            <h2 class="text-4xl font-extrabold mb-6 text-slate-900">从本质出发，攻克浙江中考“浮力”</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                很多同学觉得浮力难，是因为只背了公式。本系统带你拆解公式的由来，让你在考场上面对灵活的题目能像工程师一样思考。
+            </p>
+        </section>
+
+        <!-- Topic 1: The Logic -->
+        <section id="logic" class="mb-24">
+            <div class="flex items-center mb-8">
+                <div class="step-number mr-4">1</div>
+                <h3 class="text-3xl font-bold">底层逻辑：浮力是怎么出来的？</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-xl mb-3 text-blue-800">本质：上下表面压力差</h4>
+                        <p class="leading-relaxed text-slate-700">
+                            假设液体中有一个正方体。底面比顶面深，所以底面受到的压强 \(p_{\text{底}}\) 必然大于顶面压强 \(p_{\text{顶}}\)。<br><br>
+                            根据压力公式 \(F = pS\)，向上顶的力 \(F_{\text{上}}\) 大于向下压的力 \(F_{\text{下}}\)。这个“向上的推力”就是浮力。
+                        </p>
+                        <div class="mt-4 p-4 formula-card rounded-lg">
+                            <p class="text-xl font-bold text-center">\(F_{\text{浮}} = F_{\text{上}} - F_{\text{下}}\)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pitfall-card p-8 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-xl mb-4 text-rose-700 flex items-center">
+                        ⚠️ 浙江卷高频陷阱：浮力消失
+                    </h4>
+                    <p class="text-slate-700 mb-4">
+                        <strong>真题参考：(2020杭州第31题)</strong> 乙图中金属块底面与容器底密封。
+                    </p>
+                    <div class="bg-white/60 p-4 rounded-xl border border-rose-200">
+                        <p class="font-bold mb-2">💡 核心判据：</p>
+                        <p class="text-sm">如果底部没有液体（如蜡密封、陷入淤泥），则 \(F_{\text{上}} = 0\)。没有向上的推力，浮力就<strong>消失</strong>了！</p>
+                        <p class="mt-2 text-sm text-rose-800 font-bold italic">此时对底部的压力 = 重力 + 大气压力 + 液柱压力。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 2: Formula Derivation -->
+        <section id="formula" class="mb-24">
+            <div class="flex items-center mb-8">
+                <div class="step-number mr-4">2</div>
+                <h3 class="text-3xl font-bold">阿基米德原理：定量的算法</h3>
+            </div>
+
+            <div class="logic-card p-10 rounded-3xl mb-12 shadow-inner">
+                <h4 class="font-bold text-2xl text-green-800 mb-6">公式推导步步解</h4>
+                <div class="space-y-4 text-green-900 leading-relaxed text-lg">
+                    <p>1. 代入压强公式：\(F_{\text{浮}} = (\rho_{\text{液}} g h_{\text{下}} S) - (\rho_{\text{液}} g h_{\text{上}} S)\)</p>
+                    <p>2. 提取公因式：\(F_{\text{浮}} = \rho_{\text{液}} g (h_{\text{下}} - h_{\text{上}}) S\)</p>
+                    <p>3. 识别几何意义：\((h_{\text{下}} - h_{\text{上}}) S\) 恰好是物体排开液体的体积 \(V_{\text{排}}\)。</p>
+                    <div class="py-6 border-y border-green-200 my-6 text-center">
+                        <p class="text-4xl font-extrabold text-green-700">\(F_{\text{浮}} = \rho_{\text{液}} g V_{\text{排}}\)</p>
+                    </div>
+                    <p class="text-sm font-bold bg-green-200/50 p-2 rounded inline-block">结论：浮力只认“液体的密度”和“你赶走了多少水”。</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h5 class="font-bold text-lg text-blue-600 mb-3">动态过程分析 (2023绍兴第2题)</h5>
+                    <p class="text-sm text-slate-600">
+                        <strong>情境：</strong>潜水器完全没入水中继续下潜。<br>
+                        <strong>判断：</strong>\(V_{\text{排}}\) 不变（因为它不形变），\(\rho_{\text{液}}\) 不变（海水密度恒定）。<br>
+                        <strong>结论：</strong>\(F_{\text{浮}}\) <strong>完全不变</strong>，虽然越深压强越大，但浮力稳如泰山。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h5 class="font-bold text-lg text-blue-600 mb-3">变量控制分析 (2021金华第26题)</h5>
+                    <p class="text-sm text-slate-600">
+                        <strong>情境：</strong>改变液体密度，观察电子秤读数 \(F\)。<br>
+                        <strong>公式：</strong>\(F_{\text{示}} = G - F_{\text{浮}}\)。<br>
+                        <strong>解题点：</strong>液体密度越大，浮力越大，示数 \(F\) 越小。如果数据异常，一定是碰到底部了！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 3: Scenarios -->
+        <section id="scenarios" class="mb-24">
+            <div class="flex items-center mb-8">
+                <div class="step-number mr-4">3</div>
+                <h3 class="text-3xl font-bold">实战拆解：漂浮与悬浮的“天平”</h3>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+                <div class="grid md:grid-cols-3">
+                    <div class="p-8 border-r border-slate-100 bg-slate-50/50">
+                        <div class="text-blue-600 font-extrabold text-lg mb-4 italic">模型 A: 漂浮/悬浮</div>
+                        <p class="text-sm font-bold text-slate-900 mb-2">核心公式：\(F_{\text{浮}} = G_{\text{物}}\)</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            不论是航母战斗机起飞(2020舟山29题)还是浮空艇升空(2022丽水15题)，只要物体处于“平衡”，浮力就由总重力说了算。
+                        </p>
+                    </div>
+                    <div class="p-8 border-r border-slate-100">
+                        <div class="text-amber-600 font-extrabold text-lg mb-4 italic">模型 B: 沉管法计算</div>
+                        <p class="text-sm font-bold text-slate-900 mb-2">核心方程：\(M_{\text{总}} = \frac{F_{\text{浮}}}{g}\)</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            <strong>真题解析：(2023温州11题)</strong><br>
+                            1. 先用 \(\rho g V_{\text{排}}\) 算出浮力。<br>
+                            2. 平衡时，总质量 = 浮力 / g。<br>
+                            3. 原质量 = 总质量 - 注入的水质量。
+                        </p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-rose-600 font-extrabold text-lg mb-4 italic">模型 C: 液体密度变化</div>
+                        <p class="text-sm font-bold text-slate-900 mb-2">核心结论：比较 \(\rho_{\text{液}}\) 与 \(\rho_{\text{物}}\)</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            <strong>真题解析：(2022舟山13题)</strong><br>
+                            温水的密度 \(\rho_{\text{温}}\) 是定值。冷水密大(上浮)，热水密小(下沉)。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 4: Tips -->
+        <section id="tips" class="mb-24">
+            <div class="flex items-center mb-8">
+                <div class="step-number mr-4">4</div>
+                <h3 class="text-3xl font-bold">科学术语避坑：浙江卷的严谨性</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 bg-slate-900 text-slate-200 rounded-2xl">
+                    <h5 class="text-amber-400 font-bold mb-3">❌ 错误说法</h5>
+                    <ul class="text-sm space-y-3">
+                        <li>1. “物体受到的浮力大小与深度有关。” (只有未浸没前有关)</li>
+                        <li>2. “漂浮在海面上的航母，浮力大于重力。” (如果大于就飞起来了！)</li>
+                        <li>3. “冰熔化成水后，水面会升高。” (漂浮的冰熔化后水面<strong>不变</strong>)</li>
+                    </ul>
+                </div>
+                <div class="p-6 bg-blue-50 border border-blue-200 rounded-2xl">
+                    <h5 class="text-blue-800 font-bold mb-3">✅ 规范表达</h5>
+                    <ul class="text-sm space-y-3">
+                        <li>1. “当下沉到最大深度时，压强最大，但浮力保持不变。”</li>
+                        <li>2. “战斗机起飞后，航母减重，液面下降，浮力相应减小。”</li>
+                        <li>3. “通过注水改变总重力，从而实现浮沉。”</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="text-center bg-white p-12 rounded-3xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-4">掌握公式不是终点，掌握逻辑才是王道</h2>
+            <p class="text-slate-500 mb-8">结合 PDF 中的历年真题多做练习，你一定能拿满浮力的分！</p>
+            <button onclick="window.print()" class="px-10 py-4 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-700 shadow-lg transition transform hover:scale-105">
+                打印此复习宝典
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 border-t border-slate-200 py-10 text-center text-slate-400 text-sm">
+        <p>初三知识点总结系统 · 浙江科学教研专家制作</p>
+        <p class="mt-2">基于 2020-2024 历年浙江中考真题数据</p>
+    </footer>
+
+</body>
+</html>
